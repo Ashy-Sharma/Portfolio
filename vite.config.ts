@@ -6,6 +6,8 @@ import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
   return {
+    // This repository is published at https://ashy-sharma.github.io/Portfolio/.
+    base: '/Portfolio/',
     plugins: [
       react(),
       tailwindcss(),
