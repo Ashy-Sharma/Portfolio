@@ -1,0 +1,75 @@
+@import "tailwindcss";
+
+@theme {
+  --color-stone-bg: #E9E5DF;
+  --color-stone-card: #F5F2ED;
+  --color-stone-border: #D6D1CA;
+  --color-stone-muted: #5C5751;
+  --color-stone-ink: #1D1B1A;
+
+  --color-espresso: #161412;
+  --color-espresso-surface: #211E1B;
+  --color-espresso-border: #2E2A26;
+  --color-espresso-muted: #9C948B;
+
+  --color-sand: #C7A67B;
+  --color-sand-bright: #DFC39D;
+
+  --color-door-navy: #1B2A4A;
+  --color-door-plum: #3E2A3F;
+  --color-door-sage: #5B7058;
+  --color-door-terracotta: #9C4A27;
+  --color-door-slate: #4B5259;
+
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: var(--color-stone-bg);
+    color: var(--color-stone-ink);
+  }
+}
+
+.portrait-fade {
+  -webkit-mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 78%, transparent 100%);
+}
+
+.notebook-shadow {
+  box-shadow:
+    0 2px 0 #DFDBD4,
+    0 5px 0 #EAE6DF,
+    0 6px 0 #CFC9C0,
+    0 14px 28px -8px rgba(29, 27, 26, 0.14);
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  .print-only-backdrop {
+    position: static !important;
+    background: transparent !important;
+    padding: 0 !important;
+    display: block !important;
+  }
+  .print-only-sheet {
+    position: static !important;
+    box-shadow: none !important;
+    border: none !important;
+    max-height: none !important;
+    max-width: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+}
