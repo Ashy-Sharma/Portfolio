@@ -48,6 +48,117 @@
     0 14px 28px -8px rgba(29, 27, 26, 0.14);
 }
 
+.notebook-page-content {
+  position: relative;
+  z-index: 0;
+}
+
+.notebook-turn-page {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  padding: 1.5rem 1.5rem 1rem;
+  border: 1px solid var(--color-stone-border);
+  border-radius: 0.75rem;
+  background:
+    linear-gradient(110deg, transparent 52%, rgba(255, 255, 255, 0.72) 75%, rgba(29, 27, 26, 0.08) 100%),
+    var(--color-stone-card);
+  transform-origin: center top;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  will-change: transform;
+  pointer-events: none;
+  animation: notebook-page-turn 900ms cubic-bezier(0.45, 0.04, 0.2, 1) both;
+}
+
+.notebook-turn-page-reverse {
+  animation-name: notebook-page-turn-backward;
+}
+
+.notebook-turn-page-reverse::before {
+  right: auto;
+  top: 0;
+  bottom: auto;
+  left: 0;
+  transform-origin: top left;
+}
+
+.notebook-turn-page-reverse::after {
+  inset: auto 0 88%;
+  background: linear-gradient(0deg, transparent, rgba(29, 27, 26, 0.28) 48%, rgba(255, 255, 255, 0.68) 70%, transparent);
+  animation-name: notebook-page-shadow-reverse;
+}
+
+.notebook-turn-page::before {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  top: auto;
+  right: 0;
+  bottom: 0;
+  width: 2.75rem;
+  height: 2.75rem;
+  background: linear-gradient(45deg, rgba(255, 255, 255, 0.95), rgba(214, 209, 202, 0.72) 48%, transparent 50%);
+  opacity: 0;
+  transform-origin: top right;
+  animation: notebook-corner-curl 900ms cubic-bezier(0.45, 0.04, 0.2, 1) both;
+}
+
+.notebook-turn-page::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -2px;
+  width: 100%;
+  height: 40%;
+  background: linear-gradient(0deg, rgba(29, 27, 26, 0.34), rgba(29, 27, 26, 0.12) 22%, transparent 82%);
+  opacity: 0.85;
+  pointer-events: none;
+  animation: notebook-page-shadow 900ms cubic-bezier(0.45, 0.04, 0.2, 1) both;
+}
+
+@keyframes notebook-page-turn {
+  0% { transform: perspective(1200px) rotateX(0) skewX(0); }
+  18% { transform: perspective(1200px) rotateX(18deg) skewX(1deg); }
+  48% { transform: perspective(1200px) rotateX(82deg) skewX(2deg); }
+  78% { transform: perspective(1200px) rotateX(148deg) skewX(0.5deg); }
+  100% { transform: perspective(1200px) rotateX(180deg) skewX(0); }
+}
+
+@keyframes notebook-page-turn-backward {
+  0% { transform: perspective(1200px) rotateX(0) skewX(0); }
+  18% { transform: perspective(1200px) rotateX(-18deg) skewX(-1deg); }
+  48% { transform: perspective(1200px) rotateX(-82deg) skewX(-2deg); }
+  78% { transform: perspective(1200px) rotateX(-148deg) skewX(-0.5deg); }
+  100% { transform: perspective(1200px) rotateX(-180deg) skewX(0); }
+}
+
+@keyframes notebook-corner-curl {
+  0%, 10% { opacity: 0; transform: rotate(0) scale(0.35); }
+  30%, 52% { opacity: 0.9; transform: rotate(14deg) scale(1); }
+  82%, 100% { opacity: 0; transform: rotate(32deg) scale(0.7); }
+}
+
+@keyframes notebook-page-shadow {
+  0%, 10% { opacity: 0; transform: translateY(0); }
+  35% { opacity: 1; transform: translateY(-30%); }
+  70% { opacity: 0.72; transform: translateY(-130%); }
+  100% { opacity: 0; transform: translateY(-260%); }
+}
+
+@keyframes notebook-page-shadow-reverse {
+  0%, 10% { opacity: 0; transform: translateY(0); }
+  35% { opacity: 1; transform: translateY(30%); }
+  70% { opacity: 0.72; transform: translateY(130%); }
+  100% { opacity: 0; transform: translateY(260%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .notebook-turn-page,
+  .notebook-turn-page::before,
+  .notebook-turn-page::after { animation-duration: 1ms; }
+}
+
 @media print {
   body {
     background: #ffffff !important;

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import {
   PORTRAIT_FALLBACK_SRC,
   PORTRAIT_PRIMARY_SRC,
@@ -14,18 +14,32 @@ const SPIRAL_RINGS = Array.from({ length: 10 });
 export default function HeroSection({ onOpenResume }: HeroSectionProps) {
   const [roleIdx, setRoleIdx] = useState(0);
   const [isFlipping, setIsFlipping] = useState(false);
+  const [turningRole, setTurningRole] = useState<typeof ROLES[number] | null>(null);
+  const [turnDirection, setTurnDirection] = useState<1 | -1>(1);
   const [portraitSrc, setPortraitSrc] = useState(PORTRAIT_PRIMARY_SRC);
   const [portraitFailed, setPortraitFailed] = useState(false);
 
   const currentRole = ROLES[roleIdx];
 
-  const cycleRole = () => {
+  const cycleRole = (direction: 1 | -1 = 1) => {
+    if (isFlipping) return;
+    setTurningRole(currentRole);
+    setTurnDirection(direction);
     setIsFlipping(true);
     window.setTimeout(() => {
-      setRoleIdx((prev) => (prev + 1) % ROLES.length);
+      setRoleIdx((prev) => (prev + direction + ROLES.length) % ROLES.length);
+    }, 450);
+    window.setTimeout(() => {
       setIsFlipping(false);
-    }, 110);
+      setTurningRole(null);
+    }, 900);
   };
+
+  useEffect(() => {
+    if (isFlipping) return;
+    const timeout = window.setTimeout(cycleRole, 1900);
+    return () => window.clearTimeout(timeout);
+  }, [isFlipping]);
 
   const handlePortraitError = () => {
     if (portraitSrc === PORTRAIT_PRIMARY_SRC) {
@@ -73,31 +87,42 @@ export default function HeroSection({ onOpenResume }: HeroSectionProps) {
 
               <button
                 type="button"
-                onClick={cycleRole}
-                title="Click to cycle role"
-                aria-label={`Current role: ${currentRole.title}. Click to cycle to next role.`}
-                className="w-full text-left bg-stone-card border border-stone-border rounded-xl px-6 pt-6 pb-4 notebook-shadow hover:-translate-y-0.5 active:translate-y-0 transition-transform duration-150 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-ink"
+                onClick={(event) => cycleRole(event.shiftKey ? -1 : 1)}
+                onKeyDown={(event) => {
+                  if (event.key === 'ArrowLeft') {
+                    event.preventDefault();
+                    cycleRole(-1);
+                  } else if (event.key === 'ArrowRight') {
+                    event.preventDefault();
+                    cycleRole(1);
+                  }
+                }}
+                title="Click to turn forward; Shift-click or use the left arrow to turn back"
+                aria-label={`Current role: ${currentRole.title}. Click or press right arrow for next page; shift-click or press left arrow for previous page.`}
+                className="relative isolate w-full text-left bg-stone-card border border-stone-border rounded-xl px-6 pt-6 pb-4 notebook-shadow hover:-translate-y-0.5 active:translate-y-0 transition-transform duration-150 cursor-pointer group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-stone-ink"
               >
-                <div
-                  className={`transition-opacity duration-150 ${
-                    isFlipping ? 'opacity-40' : 'opacity-100'
-                  }`}
-                >
+                <div className="notebook-page-content">
                   <div className="flex items-baseline justify-between gap-4">
-                    <span className="font-sans font-bold text-2xl sm:text-[28px] tracking-tight text-stone-ink">
-                      {currentRole.title}
-                    </span>
-                    <span className="font-mono text-[11px] text-stone-muted tabular-nums shrink-0">
-                      {currentRole.count}
-                    </span>
+                    <span className="font-sans font-bold text-2xl sm:text-[28px] tracking-tight text-stone-ink">{currentRole.title}</span>
+                    <span className="font-mono text-[11px] text-stone-muted tabular-nums shrink-0">{currentRole.count}</span>
                   </div>
                   <div className="mt-2 flex items-center justify-between text-[11px] font-mono text-stone-muted gap-3">
                     <span className="truncate">{currentRole.sub}</span>
-                    <span className="group-hover:text-stone-ink transition-colors whitespace-nowrap shrink-0">
-                      tap to flip →
-                    </span>
+                    <span className="group-hover:text-stone-ink transition-colors whitespace-nowrap shrink-0">tap to turn →</span>
                   </div>
                 </div>
+                {isFlipping && turningRole && (
+                  <div className={`notebook-turn-page ${turnDirection < 0 ? 'notebook-turn-page-reverse' : ''}`} aria-hidden="true">
+                    <div className="flex items-baseline justify-between gap-4">
+                      <span className="font-sans font-bold text-2xl sm:text-[28px] tracking-tight text-stone-ink">{turningRole.title}</span>
+                      <span className="font-mono text-[11px] text-stone-muted tabular-nums shrink-0">{turningRole.count}</span>
+                    </div>
+                    <div className="mt-2 flex items-center justify-between text-[11px] font-mono text-stone-muted gap-3">
+                      <span className="truncate">{turningRole.sub}</span>
+                      <span className="whitespace-nowrap shrink-0">tap to turn →</span>
+                    </div>
+                  </div>
+                )}
               </button>
             </div>
 
