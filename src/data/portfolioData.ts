@@ -39,13 +39,13 @@ export interface ProjectItem {
   details: ProjectModalDetails;
 }
 
-export const RESUME_PDF_PATH = '/assets/aistudio/Resume_a7297e4f.pdf';
+export const RESUME_PDF_PATH = `${import.meta.env.BASE_URL}assets/aistudio/Resume_a7297e4f.pdf`;
 
 export const PORTRAIT_PRIMARY_SRC =
-  '/assets/aistudio/Gemini_Generated_Image_8vpi798vpi798vpi_ebbb0f3f.png';
+  `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Image_8vpi798vpi798vpi_ebbb0f3f.png`;
 
 export const PORTRAIT_FALLBACK_SRC =
-  '/src/assets/images/ashish_portrait_bw_1797001941350.jpg';
+  `${import.meta.env.BASE_URL}src/assets/images/ashish_portrait_bw_1797001941350.jpg`;
 
 export const ROLES: RoleItem[] = [
   {

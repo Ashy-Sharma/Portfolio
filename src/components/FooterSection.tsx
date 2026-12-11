@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import {
   CONTACT_EMAIL,
-  CONTACT_PHONE,
   SOCIAL_LINKS,
 } from '../data/portfolioData';
 
@@ -55,12 +54,6 @@ export default function FooterSection({ onOpenResume }: FooterSectionProps) {
               <span aria-hidden="true">↗</span>
             </button>
             <a
-              href={`tel:+91${CONTACT_PHONE}`}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-espresso-border bg-espresso-surface text-stone-bg text-sm font-medium hover:border-espresso-muted transition-colors tabular-nums whitespace-nowrap shrink-0"
-            >
-              <span>+91 {CONTACT_PHONE}</span>
-            </a>
-            <a
               href={SOCIAL_LINKS.github}
               target="_blank"
               rel="noreferrer"
@@ -68,13 +61,6 @@ export default function FooterSection({ onOpenResume }: FooterSectionProps) {
             >
               <span>GitHub</span>
             </a>
-            <button
-              type="button"
-              onClick={onOpenResume}
-              className="inline-flex items-center gap-2 px-5 py-3 rounded-full border border-espresso-border bg-espresso-surface text-stone-bg text-sm font-medium hover:border-espresso-muted transition-colors cursor-pointer whitespace-nowrap shrink-0"
-            >
-              <span>Resume PDF</span>
-            </button>
           </div>
         </div>
 
