@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
-  PORTRAIT_FALLBACK_SRC,
-  PORTRAIT_PRIMARY_SRC,
+  PORTRAIT_SRC,
   ROLES,
 } from '../data/portfolioData';
 
@@ -16,9 +15,6 @@ export default function HeroSection({ onOpenResume }: HeroSectionProps) {
   const [isFlipping, setIsFlipping] = useState(false);
   const [turningRole, setTurningRole] = useState<typeof ROLES[number] | null>(null);
   const [turnDirection, setTurnDirection] = useState<1 | -1>(1);
-  const [portraitSrc, setPortraitSrc] = useState(PORTRAIT_PRIMARY_SRC);
-  const [portraitFailed, setPortraitFailed] = useState(false);
-
   const currentRole = ROLES[roleIdx];
 
   const cycleRole = (direction: 1 | -1 = 1) => {
@@ -40,14 +36,6 @@ export default function HeroSection({ onOpenResume }: HeroSectionProps) {
     const timeout = window.setTimeout(cycleRole, 1900);
     return () => window.clearTimeout(timeout);
   }, [isFlipping]);
-
-  const handlePortraitError = () => {
-    if (portraitSrc === PORTRAIT_PRIMARY_SRC) {
-      setPortraitSrc(PORTRAIT_FALLBACK_SRC);
-    } else {
-      setPortraitFailed(true);
-    }
-  };
 
   return (
     <>
@@ -152,22 +140,11 @@ export default function HeroSection({ onOpenResume }: HeroSectionProps) {
           {/* Right Column: Monochrome Editorial Portrait */}
           <div className="lg:col-span-5 relative flex justify-center lg:justify-end">
             <div className="relative w-full max-w-[380px]">
-              {!portraitFailed ? (
-                <img
-                  src={portraitSrc}
-                  alt="Monochrome editorial portrait of Ashish Sharma"
-                  referrerPolicy="no-referrer"
-                  onError={handlePortraitError}
-                  className="w-full aspect-[3/4] object-cover object-top rounded-t-2xl portrait-fade"
-                />
-              ) : (
-                <div className="w-full aspect-[3/4] rounded-t-2xl bg-gradient-to-b from-stone-card to-stone-bg border border-stone-border flex flex-col items-center justify-center p-8 text-center portrait-fade">
-                  <span className="font-serif italic text-6xl text-stone-ink">AS</span>
-                  <span className="mt-3 font-mono text-xs tracking-widest uppercase text-stone-muted">
-                    Ashish Sharma · IIIT Guwahati
-                  </span>
-                </div>
-              )}
+              <img
+                src={PORTRAIT_SRC}
+                alt="Monochrome editorial portrait of Ashish Sharma"
+                className="w-full aspect-[3/4] object-cover object-top rounded-t-2xl portrait-fade"
+              />
               <a
                 href="#background"
                 className="absolute bottom-8 left-4 inline-flex items-center gap-2 px-4 py-2 rounded-full bg-stone-card border border-stone-border text-xs font-medium text-stone-ink shadow-sm hover:border-stone-ink transition-colors tabular-nums whitespace-nowrap"

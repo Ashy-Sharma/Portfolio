@@ -41,11 +41,7 @@ export interface ProjectItem {
 
 export const RESUME_PDF_PATH = `${import.meta.env.BASE_URL}assets/aistudio/Resume_a7297e4f.pdf`;
 
-export const PORTRAIT_PRIMARY_SRC =
-  `${import.meta.env.BASE_URL}assets/aistudio/Gemini_Generated_Image_8vpi798vpi798vpi_ebbb0f3f.png`;
-
-export const PORTRAIT_FALLBACK_SRC =
-  `${import.meta.env.BASE_URL}src/assets/images/ashish_portrait_bw_1797001941350.jpg`;
+export const PORTRAIT_SRC = `${import.meta.env.BASE_URL}assets/aistudio/profilePic.webp`;
 
 export const ROLES: RoleItem[] = [
   {
