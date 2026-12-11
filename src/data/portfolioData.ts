@@ -96,7 +96,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'ASYNCHRONOUS EVENT DELIVERY PLATFORM',
     title: 'Webhook Delivery Service',
     description:
-      'Queue-and-worker reliable webhook delivery platform with JWT-secured REST APIs, tiered TTL/DLQ retries, fenced atomic MySQL claims, and per-endpoint Redis rate limiting.',
+      'A reliable webhook delivery platform that queues events, retries failures, and recovers work after worker crashes. RabbitMQ, MySQL, and Redis handle delivery, recovery, and per-endpoint rate limits.',
     highlights: [
       'Built REST APIs for owner-scoped webhook subscriptions, event-type validation, event publishing, and admin-only retry/replay secured with JWT; backed by RabbitMQ publisher confirms, manual acks, and Flyway-migrated per-attempt MySQL audit logs.',
       'Designed a retry pipeline using TTL and dead-letter queue tiers (2s → 10s → 30s, 5 max attempts) with separate poison and dead-letter queues; throttled deliveries are deferred without consuming the HTTP retry budget.',
@@ -169,7 +169,7 @@ export const PROJECTS: ProjectItem[] = [
     category: 'LIVE ANDROID APP DEMO PLATFORM',
     title: 'AppLivo',
     description:
-      'Browser-based Android app demo platform that provisions Docker-based emulators on demand and translates browser tap, swipe, and keyboard input into ADB commands.',
+      'A browser-based platform for trying Android apps in live emulators. It starts Dockerized devices on demand and streams their screens and user input between the browser and Android.',
     highlights: [
       'Built a browser-based Android app demo platform that provisions Docker-based emulators on demand and translates browser tap, swipe, and keyboard input into ADB commands.',
       'Secured the API with JWT authentication (refresh-token rotation, access-token blacklisting), role-based authorization, and ownership validation for resource access.',

@@ -82,28 +82,6 @@ export default function ProjectsSection({
                     <p className="text-sm text-stone-muted leading-relaxed text-pretty">
                       {project.description}
                     </p>
-                    <ul className="flex flex-col gap-2 text-sm text-stone-ink pt-1">
-                      {project.highlights.map((highlight, idx) => (
-                        <li key={idx} className="flex items-start gap-2.5">
-                          <span className="font-mono text-stone-muted" aria-hidden="true">
-                            →
-                          </span>
-                          <span>
-                            {highlight.includes('adb exec-out') ? (
-                              <>
-                                Streamed emulator screens to the browser over STOMP/WebSocket using{' '}
-                                <code className="font-mono text-xs bg-stone-bg px-1.5 py-0.5 rounded">
-                                  adb exec-out
-                                </code>
-                                , and forwarded tap, swipe, and keyboard events back as ADB input commands.
-                              </>
-                            ) : (
-                              highlight
-                            )}
-                          </span>
-                        </li>
-                      ))}
-                    </ul>
                   </div>
 
                   <div className="lg:col-span-4 flex flex-col justify-center gap-4 lg:border-l lg:border-stone-border lg:pl-6">
